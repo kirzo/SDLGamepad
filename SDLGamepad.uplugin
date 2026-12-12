@@ -2,7 +2,7 @@
 	"FileVersion": 3,
 	"Version": 1,
 	"VersionName": "0.1",
-	"EngineVersion": "5.7.0",
+	"EngineVersion": "5.9.0",
 	"FriendlyName": "SDL Gamepad",
 	"Description": "Reads gamepads through SDL3 (DualSense, DualShock 4, Switch Pro, Xbox, NVIDIA Shield and more) and feeds them into Unreal input, with rumble, light bar and player LEDs.",
 	"Category": "Input Devices",

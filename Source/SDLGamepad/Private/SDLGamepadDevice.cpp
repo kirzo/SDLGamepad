@@ -4,6 +4,7 @@
 
 #include "Framework/Application/SlateApplication.h"
 #include "GenericPlatform/GenericPlatformInputDeviceMapper.h"
+#include "GenericPlatform/InputDeviceRegistry.h"
 #include "Misc/ConfigCacheIni.h"
 
 THIRD_PARTY_INCLUDES_START
@@ -299,8 +300,8 @@ void FSDLGamepadDevice::OpenPad(uint32 SDLId)
 		Axis = MAX_int32;
 	}
 
-	// Inside the scope, listeners of the connection change can tell which hardware it is before any input
-	FInputDeviceScope InputScope(this, UE::SDLGamepad::InputClassName, static_cast<int32>(SDLId), Pad.HardwareId);
+	// Registered before the connection change, so its listeners can tell which hardware it is before any input
+	FInputDeviceRegistry::RegisterDevice({ .HardwareDeviceHandle = Pad.DeviceId, .InputDeviceName = UE::SDLGamepad::InputClassName, .HardwareDeviceIdentifier = FName(*Pad.HardwareId) });
 	DeviceMapper.Internal_MapInputDeviceToUser(Pad.DeviceId, DeviceMapper.GetPlatformUserForNewlyConnectedDevice(), EInputDeviceConnectionState::Connected);
 
 	UE_LOG(LogSDLGamepad, Log, TEXT("Connected '%hs' (%04x:%04x) as '%s', InputDeviceId %d"), SDL_GetGamepadName(Gamepad), SDL_GetGamepadVendor(Gamepad), SDL_GetGamepadProduct(Gamepad), *Pad.HardwareId, Pad.DeviceId.GetId());
@@ -320,6 +321,7 @@ void FSDLGamepadDevice::ClosePad(uint32 SDLId)
 
 	IPlatformInputDeviceMapper& DeviceMapper = IPlatformInputDeviceMapper::Get();
 	DeviceMapper.Internal_MapInputDeviceToUser(Pad.DeviceId, DeviceMapper.GetUserForUnpairedInputDevices(), EInputDeviceConnectionState::Disconnected);
+	FInputDeviceRegistry::RemoveDevice(Pad.DeviceId);
 
 	UE_LOG(LogSDLGamepad, Log, TEXT("Disconnected '%s', InputDeviceId %d"), *Pad.HardwareId, Pad.DeviceId.GetId());
 
@@ -334,8 +336,6 @@ void FSDLGamepadDevice::SendState(FPad& Pad, uint32 HeldButtons, const int32* Ax
 	// Slate creates a user for any index it is sent, so unpaired pads stay silent
 	if (Pad.UserId.IsValid())
 	{
-		FInputDeviceScope InputScope(this, InputClassName, static_cast<int32>(Pad.SDLId), Pad.HardwareId);
-
 		const FGamepadKeyNames::Type* AxisKeys = GetAxisKeys();
 		for (int32 Axis = 0; Axis < NumAxes; ++Axis)
 		{

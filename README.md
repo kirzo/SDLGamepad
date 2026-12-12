@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Unreal%20Engine-5.7-blue?logo=unrealengine" alt="Unreal Engine 5.7" />
+  <img src="https://img.shields.io/badge/Unreal%20Engine-5.9-blue?logo=unrealengine" alt="Unreal Engine 5.9" />
   <img src="https://img.shields.io/badge/platform-Win64-lightgrey?logo=windows" alt="Win64" />
   <img src="https://img.shields.io/badge/SDL-3.4.18-1d4f91" alt="SDL 3.4.18" />
   <img src="https://img.shields.io/badge/license-MIT--0-green.svg" alt="MIT No Attribution License" />
@@ -77,7 +77,7 @@ Anything SDL recognizes as a gamepad works: the controllers its own drivers hand
 
 ## Requirements
 
-- **Unreal Engine 5.7** with a C++-enabled project.
+- **Unreal Engine 5.9** with a C++-enabled project. The `5.7` branch keeps the version for 5.7.
 - **Windows 64-bit.** SDL3 3.4.18 (official release binaries) ships with the plugin; there is nothing else to install.
 
 ---
@@ -147,7 +147,7 @@ FSlateApplication::Get().GetPlatformApplication()->GetInputInterface()->SetDevic
 
 ### Hardware device ids
 
-To let the engine's **Input Device Subsystem** (and CommonUI) know which controller is in use, add the ids from [Supported Controllers](#supported-controllers) under **Project Settings → Input → Platforms → Platform Settings → Windows → Hardware Devices**, with `SDLGamepad` as the input class name. Code that inspects input events directly can read `FInputDeviceScope::GetCurrent()->HardwareDeviceIdentifier` instead.
+To let the engine's **Input Device Subsystem** (and CommonUI) know which controller is in use, add the ids from [Supported Controllers](#supported-controllers) under **Project Settings → Input → Platforms → Platform Settings → Windows → Hardware Devices**, with `SDLGamepad` as the input class name. Code that inspects input events directly can read the `HardwareDeviceIdentifier` that `FInputDeviceRegistry::FindDescriptor` returns for the event's device instead.
 
 ---
 
