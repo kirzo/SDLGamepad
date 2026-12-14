@@ -77,7 +77,7 @@ Anything SDL recognizes as a gamepad works: the controllers its own drivers hand
 
 ## Requirements
 
-- **Unreal Engine 5.7** with a C++-enabled project.
+- **Unreal Engine 5.7** with a C++-enabled project. The `main` branch is for 5.9.
 - **Windows 64-bit.** SDL3 3.4.18 (official release binaries) ships with the plugin; there is nothing else to install.
 
 ---
